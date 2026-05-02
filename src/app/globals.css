@@ -1,0 +1,317 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f8faf7;
+  --foreground: #111813;
+  --app-bg: #f8faf7;
+  --app-bg-soft: #eef3ed;
+  --shell-bg: rgba(248, 250, 247, 0.94);
+  --sidebar-bg: #edf3ec;
+  --panel: #ffffff;
+  --panel-muted: rgba(17, 24, 19, 0.045);
+  --panel-soft: rgba(17, 24, 19, 0.075);
+  --border: rgba(17, 24, 19, 0.14);
+  --border-strong: rgba(17, 24, 19, 0.24);
+  --text: #111813;
+  --text-soft: #334139;
+  --text-muted: #59665e;
+  --text-faint: #758178;
+  --accent: #047857;
+  --accent-soft: rgba(4, 120, 87, 0.11);
+  --accent-border: rgba(4, 120, 87, 0.28);
+  --danger: #b91c1c;
+  --danger-soft: rgba(185, 28, 28, 0.1);
+  --danger-border: rgba(185, 28, 28, 0.3);
+  --warning: #8a4b0f;
+  --warning-soft: rgba(180, 83, 9, 0.11);
+  --warning-border: rgba(180, 83, 9, 0.3);
+  --chart-grid: rgba(17, 24, 19, 0.12);
+  --chart-1: #047857;
+  --chart-2: #2563eb;
+  --chart-3: #9333ea;
+  --chart-4: #ea580c;
+  --chart-5: #be123c;
+  --chart-6: #0f766e;
+  --source-product-hunt: #9f1239;
+  --source-product-hunt-bg: rgba(244, 63, 94, 0.1);
+  --source-product-hunt-border: rgba(159, 18, 57, 0.24);
+  --source-yc: #9a3412;
+  --source-yc-bg: rgba(249, 115, 22, 0.11);
+  --source-yc-border: rgba(154, 52, 18, 0.25);
+  --source-hn: #92400e;
+  --source-hn-bg: rgba(245, 158, 11, 0.13);
+  --source-hn-border: rgba(146, 64, 14, 0.25);
+  --source-hn-algolia: #854d0e;
+  --source-hn-algolia-bg: rgba(234, 179, 8, 0.14);
+  --source-hn-algolia-border: rgba(133, 77, 14, 0.25);
+  --source-github: #075985;
+  --source-github-bg: rgba(14, 165, 233, 0.11);
+  --source-github-border: rgba(7, 89, 133, 0.24);
+  --source-youtube: #b91c1c;
+  --source-youtube-bg: rgba(239, 68, 68, 0.1);
+  --source-youtube-border: rgba(185, 28, 28, 0.24);
+}
+
+[data-theme="dark"] {
+  --background: #090b0d;
+  --foreground: #f4f4f5;
+  --app-bg: #090b0d;
+  --app-bg-soft: #0c0f12;
+  --shell-bg: rgba(9, 11, 13, 0.9);
+  --sidebar-bg: #0d1013;
+  --panel: #0f1317;
+  --panel-muted: rgba(255, 255, 255, 0.03);
+  --panel-soft: rgba(255, 255, 255, 0.055);
+  --border: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.14);
+  --text: #ffffff;
+  --text-soft: #d4d4d8;
+  --text-muted: #a1a1aa;
+  --text-faint: #71717a;
+  --accent: #6ee7b7;
+  --accent-soft: rgba(110, 231, 183, 0.1);
+  --accent-border: rgba(110, 231, 183, 0.22);
+  --danger: #fecdd3;
+  --danger-soft: rgba(251, 113, 133, 0.11);
+  --danger-border: rgba(251, 113, 133, 0.25);
+  --warning: #fde68a;
+  --warning-soft: rgba(251, 191, 36, 0.08);
+  --warning-border: rgba(251, 191, 36, 0.2);
+  --chart-grid: rgba(255, 255, 255, 0.09);
+  --chart-1: #6ee7b7;
+  --chart-2: #60a5fa;
+  --chart-3: #c084fc;
+  --chart-4: #fb923c;
+  --chart-5: #fb7185;
+  --chart-6: #2dd4bf;
+  --source-product-hunt: #fecdd3;
+  --source-product-hunt-bg: rgba(251, 113, 133, 0.11);
+  --source-product-hunt-border: rgba(251, 113, 133, 0.25);
+  --source-yc: #fed7aa;
+  --source-yc-bg: rgba(251, 146, 60, 0.11);
+  --source-yc-border: rgba(251, 146, 60, 0.25);
+  --source-hn: #fde68a;
+  --source-hn-bg: rgba(251, 191, 36, 0.1);
+  --source-hn-border: rgba(251, 191, 36, 0.24);
+  --source-hn-algolia: #fef3c7;
+  --source-hn-algolia-bg: rgba(250, 204, 21, 0.1);
+  --source-hn-algolia-border: rgba(250, 204, 21, 0.24);
+  --source-github: #cffafe;
+  --source-github-bg: rgba(34, 211, 238, 0.1);
+  --source-github-border: rgba(34, 211, 238, 0.24);
+  --source-youtube: #fecaca;
+  --source-youtube-bg: rgba(248, 113, 113, 0.11);
+  --source-youtube-border: rgba(248, 113, 113, 0.25);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: "Geist", "Geist Fallback", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono", "Geist Mono Fallback", ui-monospace, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--background);
+  color: var(--foreground);
+}
+
+body {
+  min-height: 100vh;
+  background:
+    linear-gradient(180deg, var(--panel-muted), rgba(255, 255, 255, 0) 18rem),
+    var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), "Geist", ui-sans-serif, system-ui, sans-serif;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+a {
+  text-decoration: none;
+}
+
+a:focus-visible,
+button:focus-visible,
+select:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: var(--accent-soft);
+  color: var(--text);
+}
+
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+
+.app-bg {
+  background: var(--app-bg);
+  color: var(--text);
+}
+
+.shell-bg {
+  background: var(--shell-bg);
+}
+
+.sidebar-bg {
+  background: var(--sidebar-bg);
+}
+
+.panel {
+  border: 1px solid var(--border);
+  background: var(--panel);
+}
+
+.panel-muted {
+  background: var(--panel-muted);
+}
+
+.panel-soft {
+  background: var(--panel-soft);
+}
+
+.hairline {
+  border-color: var(--border);
+}
+
+.divide-y.hairline > :not(:last-child) {
+  border-color: var(--border);
+}
+
+.hairline-strong {
+  border-color: var(--border-strong);
+}
+
+.text-main {
+  color: var(--text);
+}
+
+.text-soft {
+  color: var(--text-soft);
+}
+
+.text-muted {
+  color: var(--text-muted);
+}
+
+.text-faint {
+  color: var(--text-faint);
+}
+
+.text-accent {
+  color: var(--accent);
+}
+
+.bg-accent-soft {
+  background: var(--accent-soft);
+}
+
+.border-accent-soft {
+  border-color: var(--accent-border);
+}
+
+.bg-danger-soft {
+  background: var(--danger-soft);
+}
+
+.border-danger-soft {
+  border-color: var(--danger-border);
+}
+
+.text-danger {
+  color: var(--danger);
+}
+
+.bg-warning-soft {
+  background: var(--warning-soft);
+}
+
+.border-warning-soft {
+  border-color: var(--warning-border);
+}
+
+.text-warning {
+  color: var(--warning);
+}
+
+.hover-panel:hover {
+  background: var(--panel-muted);
+}
+
+.scrollbar-subtle {
+  scrollbar-color: var(--border-strong) transparent;
+  scrollbar-width: thin;
+}
+
+.scrollbar-subtle::-webkit-scrollbar {
+  height: 0.45rem;
+  width: 0.45rem;
+}
+
+.scrollbar-subtle::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 999px;
+}
+
+.scrollbar-subtle::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.source-badge {
+  background: var(--source-bg);
+  border-color: var(--source-border);
+  color: var(--source-text);
+}
+
+.source-badge-product-hunt {
+  --source-bg: var(--source-product-hunt-bg);
+  --source-border: var(--source-product-hunt-border);
+  --source-text: var(--source-product-hunt);
+}
+
+.source-badge-yc {
+  --source-bg: var(--source-yc-bg);
+  --source-border: var(--source-yc-border);
+  --source-text: var(--source-yc);
+}
+
+.source-badge-hacker-news {
+  --source-bg: var(--source-hn-bg);
+  --source-border: var(--source-hn-border);
+  --source-text: var(--source-hn);
+}
+
+.source-badge-hn-algolia {
+  --source-bg: var(--source-hn-algolia-bg);
+  --source-border: var(--source-hn-algolia-border);
+  --source-text: var(--source-hn-algolia);
+}
+
+.source-badge-github {
+  --source-bg: var(--source-github-bg);
+  --source-border: var(--source-github-border);
+  --source-text: var(--source-github);
+}
+
+.source-badge-youtube {
+  --source-bg: var(--source-youtube-bg);
+  --source-border: var(--source-youtube-border);
+  --source-text: var(--source-youtube);
+}
